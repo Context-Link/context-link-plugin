@@ -5,8 +5,8 @@ description: >
   answer drawn from their connected sources. Use when the user says "ask my
   context", "what does my knowledge base say about…", "answer this from my
   docs", or asks a direct question whose answer should be grounded in the
-  user's own content. Pro-plan feature.
-version: 0.1.0
+  user's own content.
+version: 0.1.1
 ---
 
 ## Ask a Question via Context Link
@@ -54,6 +54,6 @@ curl -s "~~context link url~~"
 
 - One GET request per question. Do not retry unless the user asks (or on `llm_unavailable`).
 - Do not supplement with outside information unless the user explicitly asks. The value is the grounded, cited answer.
-- If the response is `402`, tell the user the ask-question feature requires the Pro plan and link them to `www.context-link.ai`.
+- If the response is `402`, tell the user their subscription doesn't include the ask-question endpoint and link them to `www.context-link.ai` to check their plan.
 - If the response is `429` with an "allowance" message, tell the user they have exceeded their monthly Context Link question allowance.
 - If the request is blocked, ask the user to add `*.context-link.ai` to Claude's **Settings > Capabilities > Domain Allowlist** (or select "All domains"), then retry.
