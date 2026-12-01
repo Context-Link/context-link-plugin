@@ -6,7 +6,7 @@ description: >
   context", "what does my knowledge base say about…", "answer this from my
   docs", or asks a direct question whose answer should be grounded in the
   user's own content.
-version: 0.1.1
+version: 0.1.3
 ---
 
 ## Ask a Question via Context Link
@@ -27,7 +27,9 @@ Ask a direct question and receive a short, cited answer from the user's Context 
 curl -s "~~context link url~~"
 ```
 
-   - Optionally append `&mode=MODE_NAME` (or `?mode=MODE_NAME` if no pin is set) to weight results toward a specific mode configured by the user.
+   - Optionally append `&mode=MODE_NAME` (or `?mode=MODE_NAME` if no pin is set) to weight results toward a specific mode configured by the user. Memories saved in that mode are included; memories saved in other modes are not.
+   - **Once you use a mode, keep it for the whole session** — send the same `mode` on every Context Link request, including saves (`save-memory`, `update-memory`). Memories saved in a mode only exist in that mode; memories saved without one are visible everywhere.
+   - Optionally append `&connection_type=site,email` (comma-separated) to restrict retrieval to specific source types. Unlike modes this is a hard filter — only those sources are searched. Valid types: `site`, `email`, `files`, `notion`, `google_doc`, `one_drive`, `basecamp`, `monday`, `youtube`, `webmention`, `custom`, `memory`.
 
 4. **Handle the response.** The response is JSON:
 

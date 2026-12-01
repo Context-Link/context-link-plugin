@@ -4,7 +4,7 @@ description: >
   Retrieve saved content from Context Link, update it with current context, and save it back.
   Use when the user says "update memory", "update context link", "add to {topic}",
   or wants to modify existing saved content with new information.
-version: 0.1.0
+version: 0.1.1
 ---
 
 ## Update Content on Context Link
@@ -23,6 +23,8 @@ curl -s "~~context link url~~"
 
 Returns HTML. Extract the text content from inside the `<body>` tag — ignore HTML boilerplate.
 
+   If this session has been querying Context Link with a `mode`, append the same `&mode=MODE_NAME` (or `?mode=MODE_NAME` if no pin is set) to both the GET and the POST — mode-scoped memories only exist in their mode.
+
 3. **Merge and rewrite.** Combine existing content with new information from the conversation. Deduplicate, reorganize if needed, keep it concise. Output as clean markdown.
 
 4. **POST the updated content back to the same slug.** Use the same URL (with the placeholder replaced by the same slug).
@@ -40,6 +42,7 @@ The body is raw text/markdown — not JSON. The server handles chunking internal
 **Rules:**
 - **Keep the body under 100KB.** If the merged content is too long, summarize or condense it before POSTing.
 - Two requests max: one GET, one POST. Nothing else.
+- Use the same `mode` on the GET and the POST as the rest of the session.
 - Do NOT ask the user what to update unless genuinely unclear — infer from conversation.
 - This creates a new version under the same slug (old versions still exist, slug points to latest).
 - After saving, confirm briefly: "Updated `the-slug` on Context Link."

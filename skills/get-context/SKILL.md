@@ -4,7 +4,7 @@ description: >
   Retrieve internal knowledge via Context Link when the user references company knowledge
   or says "get context", "use context link", "check context link", or asks about internal
   information that may be stored in their knowledge base.
-version: 0.2.0
+version: 0.2.2
 ---
 
 ## Get Context from Context Link
@@ -25,7 +25,9 @@ Retrieve content from the user's Context Link knowledge base.
 curl -s "~~context link url~~"
 ```
 
-   - Optionally append `&mode=MODE_NAME` (or `?mode=MODE_NAME` if no pin is set) to weight results toward a specific mode (e.g. `customer-support`). Modes are configured by the user on their Connections page.
+   - Optionally append `&mode=MODE_NAME` (or `?mode=MODE_NAME` if no pin is set) to weight results toward a specific mode (e.g. `customer-support`). Modes are configured by the user on their Connections page. Memories saved in that mode are included; memories saved in other modes are not.
+   - **Once you use a mode, keep it for the whole session** — send the same `mode` on every Context Link request, including saves (`save-memory`, `update-memory`). Memories saved in a mode only exist in that mode; memories saved without one are visible everywhere.
+   - Optionally append `&connection_type=site,email` (comma-separated) to restrict retrieval to specific source types. Unlike modes this is a hard filter — only those sources are searched. Valid types: `site`, `email`, `files`, `notion`, `google_doc`, `one_drive`, `basecamp`, `monday`, `youtube`, `webmention`, `custom`, `memory`.
 
 4. **Handle the response.**
    - The response is HTML. Extract the text content from inside the `<body>` tag — ignore HTML boilerplate.
